@@ -1,10 +1,9 @@
 from inputs import *
 
-
 cantidad_participantes = 6
 cantidad_jurado = 3
 
-
+##################################################
 def contar_espacios(cadena:str) -> int:
     contador_espacios = 0
     for caracter in cadena:
@@ -17,6 +16,10 @@ def contar_caracteres (cadena:str)-> int:
     for caracter in cadena:
         contador += 1
     return contador
+
+##################################################
+
+
 
 def validar_nombre_completo(nombre_completo:str)-> bool:
     if contar_espacios (nombre_completo) != 1:
@@ -41,30 +44,42 @@ def validar_nombre_completo(nombre_completo:str)-> bool:
 
 def cargar_nombre_apellido (participantes:list, cantidad_participantes:int) -> bool:
         for i in range (cantidad_participantes): 
-            nombres = input (f"ingrese nombre y apellido del participantes{i+1}: ")
+            nombres = input (f"ingrese nombre y apellido del participantes {i+1}: ")
             while validar_nombre_completo (nombres) == False:
                 nombres = input ("error, reingrese nombre y apellido del participante: ")
             participantes[i] = nombres
     
         return True
 
-def cargar_calificaciones(participantes:list, cantidad_participantes:int, notas:list)-> int:
-    nota_valida = [1,2,3,4,5,6,7,8,9,10]
-    for i in range (cantidad_participantes): 
-        jurado_1 = int (input (f"ingrese la calificacion del jurado 1 para el participante {participantes[i]}: "))
-        while jurado_1 not in nota_valida:
-            jurado_1 = int (input (f"error, reingrese la calificacion del jurado 1 para el participante {participantes[i]}: "))
 
-        jurado_2 = int (input (f"ingrese la calificacion del jurado 2 para el participante {participantes[i]}: "))
-        while jurado_2 not in nota_valida:
-            jurado_2 = int (input (f"error, reingrese la calificacion del jurado 2 para el participante {participantes[i]}: "))
-        
-        jurado_3 = int (input (f"ingrese la calificacion del jurado 3 para el participante {participantes[i]}: "))
-        while jurado_3 not in nota_valida:
-            jurado_3 = int (input (f"error, reingrese la calificacion del jurado 3 para el participante {participantes[i]}: "))
-        notas[i] = [jurado_1, jurado_2, jurado_3]
-    return True 
-  
+
+
+##################################################
+
+
+##################################################
+
+def cargar_calificaciones(participantes:list,cantidad_jurados:int,  notas:list) -> bool:
+    for i in range (len(participantes)): 
+        print(f"Cargando calificaciones para el participante: {participantes[i]}")
+        for col in range (cantidad_jurados):
+            nota = int (input (f"Ingrese la calificacion del jurado {col+1}: "))
+            while nota < 1 or nota > 10:
+                nota = int (input (f"Error, reingrese la calificacion del jurado {col+1}: "))
+            notas[i][col] = nota
+    return True
+
+
+def mostar_calificaciones(participantes:list, cantidad_jurados:int, notas:list):
+    for i in range (len(participantes)): 
+        print (f"Calificaciones del participante {participantes[i]}: ")
+        for col in range (cantidad_jurados):
+            print (f"Jurado {col+1}: {notas[i][col]}")
+
+###################################################
+
+
+
 def buscar_participante_por_apellido(participantes: list, notas: list, apellido_buscado: str, cantidad_participantes: int) -> list:
     encontrados = [None] * cantidad_participantes
     indice = 0
@@ -91,5 +106,3 @@ def buscar_participante_por_apellido(participantes: list, notas: list, apellido_
                 break
 
     return encontrados
-
-
